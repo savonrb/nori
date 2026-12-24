@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+* `type="boolean"` now reads `0` as `false`. It was read as `true`, while XML Schema and Rails' `Hash.from_xml`, where this convention comes from, read it as `false`.
+
 ## [2.9.1] - 2026-07-05
 
 ### Fixed

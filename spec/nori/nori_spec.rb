@@ -403,7 +403,7 @@ describe Nori do
       end
 
       it "should typecast a false boolean" do
-        ["false"].each do |w|
+        ["false", "0"].each do |w|
           expect(parse("<tag type='boolean'>#{w}</tag>")['tag']).to be(false)
         end
       end

@@ -71,7 +71,7 @@ class Nori
 
     self.typecasts = {}
     self.typecasts["integer"]       = lambda { |v| v.nil? ? nil : v.to_i }
-    self.typecasts["boolean"]       = lambda { |v| v.nil? ? nil : (v.strip != "false") }
+    self.typecasts["boolean"]       = lambda { |v| v.nil? ? nil : !["false", "0"].include?(v.strip) }
     self.typecasts["datetime"]      = lambda { |v| v.nil? ? nil : Time.parse(v).utc }
     self.typecasts["date"]          = lambda { |v| v.nil? ? nil : Date.parse(v) }
     self.typecasts["dateTime"]      = lambda { |v| v.nil? ? nil : Time.parse(v).utc }

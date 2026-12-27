@@ -103,6 +103,7 @@ class Nori
         attributes.delete(key) if @options[:delete_namespace_attributes] && key[/^(xmlns|xsi)/]
       end
       @attributes = undasherize_keys(attributes)
+      @attributes = Nori.strip_attribute_namespaces(@attributes) if options[:strip_namespaces] && !@attributes.empty?
       @children = []
       @text = false
     end
@@ -193,9 +194,7 @@ class Nori
 
     # Take keys of the form foo-bar and convert them to foo_bar
     def undasherize_keys(params)
-      params.keys.each do |key, value|
-        params[key.tr("-", "_")] = params.delete(key)
-      end
+      params.keys.each { |key| params[key.tr("-", "_")] = params.delete(key) }
       params
     end
 

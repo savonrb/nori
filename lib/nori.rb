@@ -11,6 +11,14 @@ class Nori
     name
   end
 
+  def self.strip_attribute_namespaces(attributes)
+    names = attributes.keys.to_h do |key|
+      [key, key.start_with?("xmlns:") ? key : key.rpartition(":").last]
+    end
+    counts = names.values.tally
+    attributes.transform_keys { |key| counts[names[key]] == 1 ? names[key] : key }
+  end
+
   PARSERS = { :rexml => "REXML", :nokogiri => "Nokogiri" }
 
   def initialize(options = {})

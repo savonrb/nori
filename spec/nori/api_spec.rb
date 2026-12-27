@@ -36,6 +36,26 @@ describe Nori do
       expect(nori(:strip_namespaces => true).parse(xml)).to have_key("Envelope")
     end
 
+    %i[nokogiri rexml].each do |parser|
+      it "strips attribute prefixes but preserves namespace declarations with #{parser}" do
+        xml = '<a:item xmlns:a="urn:items" a:code="A"><a:name>Book</a:name></a:item>'
+        result = nori(:parser => parser, :strip_namespaces => true).parse(xml)
+        expect(result["item"]).to eq("@xmlns:a" => "urn:items", "@code" => "A", "name" => "Book")
+      end
+
+      it "strips attribute prefixes on text values with #{parser}" do
+        xml = '<a:item xmlns:a="urn:items" a:code="A">Book</a:item>'
+        result = nori(:parser => parser, :strip_namespaces => true).parse(xml)
+        expect(result["item"].attributes).to eq("xmlns:a" => "urn:items", "code" => "A")
+      end
+    end
+
+    it "keeps prefixes when stripping them would overwrite another attribute" do
+      xml = '<item xmlns:a="urn:items" a:code="A" code="B">Book</item>'
+      result = nori(:strip_namespaces => true).parse(xml)
+      expect(result["item"].attributes).to include("a:code" => "A", "code" => "B")
+    end
+
     it "still converts namespaced entries to array elements" do
       xml = <<-XML
         <history

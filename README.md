@@ -76,7 +76,8 @@ Nori.new(advanced_typecasting: false).parse("<value>true</value>")
 
 ## strip_namespaces
 
-Nori can strip the namespaces from your XML tags. This feature is disabled by default.
+Nori can strip namespace prefixes from XML tags and attributes. This feature is disabled by default.
+Namespace declarations such as `xmlns:soap` are preserved, as are attribute prefixes when removing them would create duplicate keys.
 
 ``` ruby
 Nori.new.parse('<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"></soap:Envelope>')
